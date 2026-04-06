@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Mahdi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;900&family=Raleway:wght@100;200;300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #090909;
+      --surface: #0e0e0e;
+      --border: rgba(255,255,255,0.06);
+      --text-primary: #f0ece4;
+      --text-muted: rgba(240,236,228,0.45);
+      --accent: #c8bfae;
+      --accent-dim: rgba(200,191,174,0.18);
+      --crimson: #7a1c2e;
+      --crimson-glow: rgba(122,28,46,0.25);
+      --silver: #b0aaa0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s ease, opacity 0.3s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(200,191,174,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Ambient background blobs */
+    .ambient {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ambient-1 {
+      width: 600px; height: 600px;
+      background: var(--crimson-glow);
+      top: -200px; left: -150px;
+      animation: breathe1 12s ease-in-out infinite;
+    }
+    .ambient-2 {
+      width: 400px; height: 400px;
+      background: rgba(200,191,174,0.04);
+      bottom: -100px; right: -100px;
+      animation: breathe2 16s ease-in-out infinite;
+    }
+    .ambient-3 {
+      width: 300px; height: 300px;
+      background: rgba(122,28,46,0.12);
+      top: 40%; left: 60%;
+      animation: breathe1 20s ease-in-out infinite reverse;
+    }
+
+    @keyframes breathe1 {
+      0%,100% { transform: scale(1) translate(0,0); opacity:0.7; }
+      50% { transform: scale(1.15) translate(30px, 20px); opacity:1; }
+    }
+    @keyframes breathe2 {
+      0%,100% { transform: scale(1) translate(0,0); opacity:0.5; }
+      50% { transform: scale(1.2) translate(-20px, -30px); opacity:0.8; }
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Fine line top bar */
+    .top-bar {
+      position: absolute;
+      top: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      opacity: 0;
+      animation: fadeSlideDown 1.2s 0.3s ease forwards;
+    }
+    .top-bar .line { width: 50px; height: 1px; background: var(--border); }
+    .top-bar span {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Roman numeral age decoration */
+    .age-numeral {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(7rem, 22vw, 16rem);
+      font-weight: 900;
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(200,191,174,0.12);
+      letter-spacing: -0.02em;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: -1;
+    }
+
+    .hero-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 100;
+      font-size: 0.65rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeSlideDown 1s 0.6s ease forwards;
+    }
+
+    /* Divider ornament */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+      opacity: 0;
+      animation: fadeIn 1s 0.9s ease forwards;
+    }
+    .ornament .h-line { width: 60px; height: 1px; background: linear-gradient(to right, transparent, var(--silver)); }
+    .ornament .h-line.r { background: linear-gradient(to left, transparent, var(--silver)); }
+    .ornament-diamond {
+      width: 7px; height: 7px;
+      background: var(--crimson);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px var(--crimson-glow);
+    }
+
+    .name-display {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: clamp(3.5rem, 14vw, 9rem);
+      letter-spacing: 0.15em;
+      line-height: 1;
+      color: var(--text-primary);
+      opacity: 0;
+      animation: revealName 1.4s 1s cubic-bezier(0.16,1,0.3,1) forwards;
+      position: relative;
+    }
+    .name-display::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%; transform: translateX(-50%);
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      animation: expandLine 1s 2s ease forwards;
+    }
+
+    .age-badge {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.8s ease forwards;
+    }
+    .age-badge .vline { width: 1px; height: 30px; background: var(--border); }
+    .age-text {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 100;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .age-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    /* Quote section */
+    .quote-wrap {
+      margin-top: 4rem;
+      max-width: 560px;
+      opacity: 0;
+      animation: fadeSlideUp 1.2s 2.2s ease forwards;
+    }
+    blockquote {
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(240,236,228,0.7);
+      border-left: 1px solid var(--crimson);
+      padding-left: 1.6rem;
+      text-align: left;
+    }
+    blockquote::before { content: '\201C'; font-size: 3rem; color: var(--crimson); line-height: 0; vertical-align: -0.7rem; margin-right: 0.2rem; font-style: normal; }
+    .quote-attr {
+      margin-top: 1rem;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 200;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 1.6rem;
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      animation: fadeIn 1s 3s ease forwards;
+    }
+    .scroll-hint span {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 100;
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--border), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ===================== MESSAGE SECTION ===================== */
+    .message-section {
+      position: relative;
+      z-index: 10;
+      padding: 8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-label {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 200;
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::before, .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      max-width: 900px;
+      width: 100%;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 1px;
+      height: 0;
+      background: var(--crimson);
+      transition: height 0.6s ease;
+    }
+    .card:hover { background: #111; }
+    .card:hover::before { height: 100%; }
+
+    .card-number {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+    .card-text {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(240,236,228,0.55);
+    }
+
+    /* ===================== FINAL FRAME ===================== */
+    .final-section {
+      position: relative;
+      z-index: 10;
+      padding: 6rem 2rem 8rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .final-ornament {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    .final-ornament .long-line { width: 80px; height: 1px; background: var(--border); }
+    .final-ornament-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 3px; height: 3px; background: var(--text-muted); border-radius: 50%; }
+    .dot-large { width: 5px; height: 5px; background: var(--crimson); border-radius: 50%; box-shadow: 0 0 8px var(--crimson); }
+
+    .final-wish {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--text-primary);
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+    }
+
+    .final-signature {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 100;
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Candle animation */
+    .candle-wrap {
+      margin: 3rem 0 1.5rem;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .flame {
+      width: 10px; height: 18px;
+      background: radial-gradient(ellipse at 50% 100%, #fff 0%, #e8c06a 30%, var(--crimson) 70%, transparent 100%);
+      border-radius: 50% 50% 30% 30%;
+      animation: flicker 1.5s ease-in-out infinite alternate;
+      filter: blur(0.5px);
+      box-shadow: 0 0 12px 4px rgba(232,192,106,0.3), 0 0 30px 8px var(--crimson-glow);
+    }
+    .candle-body {
+      width: 10px; height: 48px;
+      background: linear-gradient(to right, #1a1a1a, #2a2a2a, #1a1a1a);
+      border-radius: 2px;
+      position: relative;
+    }
+    .candle-body::after {
+      content: '';
+      position: absolute;
+      top: -3px; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 8px;
+      background: #555;
+    }
+    .wax-drip {
+      position: absolute;
+      top: 20px; left: -2px;
+      width: 4px; height: 12px;
+      background: #1e1e1e;
+      border-radius: 0 0 2px 2px;
+    }
+
+    @keyframes flicker {
+      0%   { transform: scaleX(1) scaleY(1) rotate(-1deg); opacity:0.95; }
+      25%  { transform: scaleX(0.9) scaleY(1.05) rotate(1deg); opacity:1; }
+      50%  { transform: scaleX(1.05) scaleY(0.96) rotate(-0.5deg); opacity:0.9; }
+      75%  { transform: scaleX(0.95) scaleY(1.03) rotate(1.5deg); opacity:1; }
+      100% { transform: scaleX(1) scaleY(1) rotate(-1deg); opacity:0.95; }
+    }
+
+    /* Particle sparks */
+    .spark {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #e8c06a;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .spark:nth-child(1) { animation: spark1 2.2s 0.1s ease-in-out infinite; }
+    .spark:nth-child(2) { animation: spark2 1.8s 0.6s ease-in-out infinite; }
+    .spark:nth-child(3) { animation: spark3 2.5s 1.1s ease-in-out infinite; }
+
+    @keyframes spark1 {
+      0%   { top:0; left:4px; opacity:0; }
+      20%  { opacity:0.8; }
+      100% { top:-28px; left:-4px; opacity:0; }
+    }
+    @keyframes spark2 {
+      0%   { top:0; left:5px; opacity:0; }
+      20%  { opacity:0.6; }
+      100% { top:-22px; left:12px; opacity:0; }
+    }
+    @keyframes spark3 {
+      0%   { top:-2px; left:3px; opacity:0; }
+      20%  { opacity:0.9; }
+      100% { top:-32px; left:0px; opacity:0; }
+    }
+
+    /* Keyframes */
+    @keyframes fadeSlideDown {
+      from { opacity:0; transform: translateY(-16px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to   { opacity:1; }
+    }
+    @keyframes revealName {
+      from { opacity:0; letter-spacing:0.4em; filter: blur(8px); }
+      to   { opacity:1; letter-spacing:0.15em; filter: blur(0); }
+    }
+    @keyframes expandLine {
+      to { width: 70%; }
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity:0.3; transform: scaleY(1); }
+      50%     { opacity:1;   transform: scaleY(1.3); }
+    }
+
+    /* Stars */
+    .stars-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 1px; height: 1px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle var(--d, 4s) var(--delay, 0s) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:0; }
+      50%     { opacity: var(--op, 0.5); }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      blockquote { font-size: 1rem; }
+      .card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Ambient light blobs -->
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+<div class="ambient ambient-3"></div>
+
+<!-- Stars -->
+<div class="stars-wrap" id="stars"></div>
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <div class="age-numeral">XVI</div>
+
+  <div class="top-bar">
+    <div class="line"></div>
+    <span>A Rare Occasion</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">In Honor Of</p>
+
+    <div class="ornament">
+      <div class="h-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="h-line r"></div>
+    </div>
+
+    <h1 class="name-display">Mahdi</h1>
+
+    <div class="age-badge">
+      <div class="vline"></div>
+      <span class="age-text">Turning</span>
+      <span class="age-number">16</span>
+      <span class="age-text">Years</span>
+      <div class="vline"></div>
+    </div>
+
+    <div class="quote-wrap">
+      <blockquote>
+        At sixteen, you stand where childhood ends and the world begins to ask
+        what you are made of. The answer is yours alone to write.
+      </blockquote>
+      <p class="quote-attr">— A truth reserved for the few</p>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Continue</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ======= MESSAGE SECTION ======= -->
+<section class="message-section">
+  <div class="section-label">Dedicated to You</div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-number">01 / 03</div>
+      <div class="card-title">The Arrival</div>
+      <p class="card-text">
+        Sixteen is not merely an age — it is a threshold. You arrive here not by chance,
+        but by every moment you chose to keep going, keep growing, keep becoming.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-number">02 / 03</div>
+      <div class="card-title">The Character</div>
+      <p class="card-text">
+        What makes a person remarkable is not the years they carry,
+        but the depth they bring to them. You, Mahdi, carry yours with quiet strength.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-number">03 / 03</div>
+      <div class="card-title">The Road Ahead</div>
+      <p class="card-text">
+        The finest chapters of your story are still unwritten.
+        May your sixteenth year be the one you look back on and say —
+        that is where I truly began.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FINAL ======= -->
+<section class="final-section">
+  <div class="final-ornament">
+    <div class="long-line"></div>
+    <div class="final-ornament-center">
+      <div class="dot"></div>
+      <div class="dot-large"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="long-line"></div>
+  </div>
+
+  <div class="candle-wrap">
+    <div class="spark"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
+    <div class="flame"></div>
+    <div class="candle-body">
+      <div class="wax-drip"></div>
+    </div>
+  </div>
+
+  <p class="final-wish">
+    Happy Birthday, Mahdi.<br>
+    May this year mark the beginning<br>
+    of everything you were meant to become.
+  </p>
+
+  <p class="final-signature">With Admiration &nbsp;&bull;&nbsp; Your Friend</p>
+</section>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  // Star field
+  const sw = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--d', (3 + Math.random() * 5) + 's');
+    s.style.setProperty('--delay', (Math.random() * 6) + 's');
+    s.style.setProperty('--op', (0.1 + Math.random() * 0.5) + '');
+    sw.appendChild(s);
+  }
+
+  // Intersection observer for cards
+  const cards = document.querySelectorAll('.card');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, idx) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, idx * 150);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(c => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(20px)';
+    c.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    obs.observe(c);
+  });
+</script>
+</body>
+</html>
